@@ -1,0 +1,6 @@
+{
+  "name": "bud",
+  "private": true,
+  "description": "BUD: SocialFi AI agents you own and nurture.",
+  "engines": { "node": "22.x" }
+}

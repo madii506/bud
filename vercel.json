@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "functions": { "api/bud.js": { "maxDuration": 20 } },
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "cache-control", "value": "public, max-age=3600" }] },
+    { "source": "/(.*)", "headers": [{ "key": "x-content-type-options", "value": "nosniff" }, { "key": "referrer-policy", "value": "strict-origin-when-cross-origin" }] }
+  ]
+}
