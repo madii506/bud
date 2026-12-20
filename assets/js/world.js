@@ -331,7 +331,7 @@ export async function startWorld(canvas) {
     want.p.copy(A[1]).lerp(Bp, e); want.t.copy(A[2]).lerp(Bt, e); want.sx = lerp(A[3], Bs, e); want.sy = lerp(A[4], Bsy, e);
   }
   function introState(t, snap) {
-    U.uOn.value = t < 0.7 ? -10 : lerp(0, 34, ease(clamp((t - 0.7) / 2.6, 0, 1))) + Math.max(0, t - 3.3) * 60;
+    U.uOn.value = lerp(15, 40, ease(clamp(t / 2.2, 0, 1))) + Math.max(0, t - 2.2) * 60;
     ST.heroLamp.k = t < 4.2 ? 0 : t < 4.75 ? (Math.sin(t * 90) > 0.2 ? 1 : 0.15) : 1;
     const s = ST.hero; s.awake = t < 5.15 ? 0 : 1; if (s.bud) { s.bud.awake = snap ? s.awake : lerp(s.bud.awake, s.awake, 0.25); s.bud.setStage(lerp(0, 1.15, ease(clamp((t - 5.6) / 1.7, 0, 1)))); }
   }
@@ -492,7 +492,7 @@ export async function startWorld(canvas) {
   // cross parents start as two sample blooms
   place(ST.xb, await BUDG.sample('h451')); ST.xc.stage = 0.25; place(ST.xc, await BUDG.sample('cross-seed'));
   const hero = await BUDG.sample('h43'); setGenome(hero);
-  if (INTRO.on) { ST.hero.bud.setStage(0); ST.hero.bud.awake = 0; ST.heroLamp.k = 0; U.uOn.value = -10; } else { U.uOn.value = 400; }
+  if (INTRO.on) { ST.hero.bud.setStage(0); ST.hero.bud.awake = 0; ST.heroLamp.k = 0; introState(0); } else { U.uOn.value = 400; }
   requestAnimationFrame(frame);
   document.dispatchEvent(new CustomEvent('budw:ready', { detail: { intro: INTRO.on } }));
   return api;
